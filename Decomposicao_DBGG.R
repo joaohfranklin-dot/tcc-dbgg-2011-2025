@@ -74,7 +74,7 @@ decomposicao <- dados_consolidados %>%
     selic_mensal = selic/100,
     
     
-    # 2. ACUMULADAS EM 12 MESES (O Padrão-Ouro Macroeconômico)
+    # 2. ACUMULADAS EM 12 MESES 
     ipca_acum_12m = (rollapply(1 + ipca_mensal, width = 12, FUN = prod, fill = NA, align = "right") - 1) * 100,
     selic_acum_12m = (rollapply(1 + selic_mensal, width = 12, FUN = prod, fill = NA, align = "right") - 1) * 100,
     
@@ -835,18 +835,16 @@ print(grafico_13)
 ### Renderizando em HTML ----
 
 render(
-  input = "C:/Users/joao.franklin/Documents/Decomposicao_DBGG_V2.Rmd",
+  input = "Decomposicao_DBGG_V2.Rmd",
   output_file = "Decomposicao_DBGG_Completa.Tabela.html",
-  output_dir = "C:/Users/joao.franklin/Documents",
-  output_format = html_document(toc = FALSE,
-                                toc_float = FALSE,
-                                toc_depth = 4,
-                                collapsed = FALSE,
-                                smooth_scroll = FALSE,
-                                number_sections = FALSE
-  ),
+  output_dir = ".", # salva na mesma pasta do repositório
+  output_format = html_document(
+    toc = FALSE,
+    toc_float = FALSE,
+    toc_depth = 4,
+    number_sections = FALSE
+  )
 )
-
 
 
 ### Criar arquivos em Excel para as tabelas ----
