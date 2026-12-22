@@ -1,0 +1,72 @@
+---
+title: "Tabelas Mensais DBGG"
+output: 
+  html_document:
+    theme: flatly
+---
+
+
+```{css, echo=FALSE}
+.main-container {
+  max-width: 1280px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+table.dataTable td {
+  white-space: nowrap;
+}
+```
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+
+mostrar_tabela <- function(df) {
+  # Encurta colunas de data (ex.: 2011-01-01 -> 2011-01) mantendo ordem cronológica
+  is_date <- sapply(df, inherits, "Date")
+  if (any(is_date)) {
+    df[is_date] <- lapply(df[is_date], format, "%Y-%m")
+  }
+
+  # Identifica colunas numéricas para arredondar (preservando eventual coluna "Ano")
+  cols_num <- setdiff(names(df)[sapply(df, is.numeric)], c("Ano", "ano"))
+
+  datatable(
+    df,
+    rownames = FALSE,
+    width = "100%",
+    class = "stripe hover compact",
+    extensions = "Buttons",
+    options = list(
+      pageLength = 12,
+      scrollX = TRUE,
+      autoWidth = FALSE,
+      dom = "Bfrtip",
+      buttons = c("csv", "excel"),
+      language = list(url = "//cdn.datatables.net/plug-ins/1.10.25/i18n/Portuguese-Brasil.json")
+    )
+  ) %>%
+    formatRound(
+      columns = cols_num,
+      digits = 2,
+      dec.mark = ",",
+      mark = "."
+    )
+}
+```
+
+### Decomposição: Cenário Nominal
+```{r}
+mostrar_tabela(df_nominal_mes) 
+```
+
+### Decomposição: Cenário Deflator
+```{r}
+mostrar_tabela(df_deflator_mes) 
+```
+
+### Decomposição: Cenário IPCA
+```{r}
+mostrar_tabela(df_ipca_mes)
+```
+

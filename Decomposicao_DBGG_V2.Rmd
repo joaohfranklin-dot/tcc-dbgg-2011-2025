@@ -1,0 +1,160 @@
+---
+title: "Decomposição DBGG"
+output: 
+  html_document:
+    theme: flatly
+---
+
+<style>
+p.caption, figcaption {
+  text-align: left !important;
+}
+</style>
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, fig.width = 16,
+fig.height = 10)
+```
+
+### Tabela: Cenário Nominal
+
+```{r tabela-nominal}
+tabela_anual %>%
+  select(ano, var_divida_ano, primario_ano, juros_nom_ano, efeito_pib.nom_ano, aj_estatistico_ano) %>%
+  knitr::kable(
+    caption = "Decomposição Anual da DBGG - Cenário Nominal",
+    digits = 2,
+    col.names = c("Ano", "Var. DBGG", "Primário", "Juros Nominais", "Efeito PIB Nominal", "Aj. Estatístico"),
+    format.args = list(decimal.mark = ",", big.mark = ".")
+  )
+```
+
+### Tabela: Cenário Deflator
+
+```{r tabela-deflator}
+tabela_anual %>%
+  select(ano, var_divida_ano, primario_ano, juros_reais_ano.def, efeito_pib.real_ano.def, correcao_monetaria_ano.def, efeito_inflacao_pib_ano.def, aj_estatistico_ano.def) %>%
+  knitr::kable(
+    caption = "Decomposição Anual da DBGG - Ótica do Deflator",
+    digits = 2,
+    col.names = c("Ano", "Var. DBGG", "Primário", "Juros Reais (Def)", "Efeito PIB (Def.)", "Corr. Monetária", "Efeito Inflação", "Aj. Estatístico"),
+    format.args = list(decimal.mark = ",", big.mark = ".")
+  )
+```
+
+
+### Tabela: Cenário IPCA
+
+```{r tabela-ipca}
+tabela_anual %>%
+  select(ano, var_divida_ano, primario_ano, juros_reais_ano.ipca, efeito_pib.real_ano.ipca, correcao_monetaria_ano.ipca, efeito_inflacao_pib_ano.ipca, aj_estatistico_ano.ipca) %>%
+  knitr::kable(
+    caption = "Decomposição Anual da DBGG - Ótica do IPCA",
+    digits = 2,
+    col.names = c("Ano", "Var. DBGG", "Primário", "Juros Reais (IPCA)", "Efeito PIB (IPCA)", "Corr. Monetária", "Efeito Inflação",  "Aj. Estatístico"),
+    format.args = list(decimal.mark = ",", big.mark = ".")
+  )
+```
+
+### Gráfico: Decomposição – cenário nominal
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+gráfico.1
+```
+
+### Gráfico: Decomposição – cenário nominal vs. inflação
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico_decomp_inflacao
+```
+
+### Gráfico: Decomposição – cenário real deflator
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+gráfico.2.def
+```
+
+### Gráfico: Decomposição – cenário real IPCA
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+gráfico.3.ipca
+```
+
+### Gráfico: Comparação do Efeito PIB na Dinâmica da DBGG
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+gráfico.4.pib
+```
+
+### Gráfico: Comparação do Efeito Juros na Dinâmica da DBGG
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico_4.1_juros
+```
+
+### Gráfico: Evolução da DBGG, Linhas de Tendência e Quebra Estrutural
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico.5.tend
+```
+
+### Gráfico: Evolução da DBGG e da Taxa selic
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico.6.selic
+```
+
+### Gráfico: Evolução da DBGG e do Resultado Primário
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico.7.primario
+```
+
+### Gráfico: Evolução da DBGG e do Crescimento do PIB (acum. 12 meses) 
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico.8.pib
+```
+
+### Gráfico: Dispersão Estoque da DBGG x Juro Real (Deflator)
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico.9.corr
+```
+
+### Gráfico: Dispersão Estoque da DBGG x Juro Real (IPCA)
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico.10.corr
+```
+
+### Gráfico: Evolução da DBGG e diferencial real (Deflator)
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico.11.diff.def
+```
+
+### Gráfico: Evolução da DBGG e diferencial real (IPCA)
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico.12.diff.ipca
+```
+
+### Gráfico: Trajetórias do IPCA e Deflator do PIB e diferencial 
+
+```{r fig.align='center', fig.cap="Fonte: SGS/BCB (2026). Elaboração própria."}
+grafico_13
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
