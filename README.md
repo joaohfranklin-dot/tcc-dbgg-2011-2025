@@ -5,7 +5,7 @@ Scripts em R, RMarkdown e resultados da decomposição contábil da DBGG (2011-2
 Repositório complementar da monografia de graduação em Ciências Econômicas (Universidade de Brasília – UnB), contendo a rotina de extração de dados do SGS/BCB, os cálculos da decomposição contábil da Dívida Bruta do Governo Geral (DBGG) e os resultados detalhados em frequência mensal.
 
 ## Visualização do relatório completo (HTML)
-👉 **[Clique aqui para abrir o relatório interativo em HTML](https://joaohfranklin-dot.github.io/tcc-dbgg-2011-2025/)**
+👉 **[Clique aqui para abrir o relatório interativo em HTML](https://joaohfranklin-dot.github.io/tcc-dbgg-2011-2025/Decomposicao_DBGG_Completa.Tabela.html)**
 
 ## Estrutura dos arquivos
 - `Decomposicao_DBGG.R`: script completo em R responsável pela extração automatizada das séries via SGS/BCB, consolidação das tabelas anuais/conjunturais e geração de todos os gráficos do trabalho.
